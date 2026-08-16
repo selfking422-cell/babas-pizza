@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BABA'S PIZZA — Fresh Pizza in Pakistan</title>
+  <meta name="description" content="BABA'S PIZZA — delicious pizzas, burgers, shawarma, fries and drinks. Order now via WhatsApp!" />
+  <meta name="theme-color" content="#b22222" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles (relative link so index.html works when opened locally) -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="BABA'S PIZZA — Fresh Pizza in Pakistan" />
+  <meta property="og:description" content="Order delicious pizza, burgers, shawarma, fries and drinks from BABA'S PIZZA. Fast delivery. Order via WhatsApp." />
+  <meta property="og:image" content="https://source.unsplash.com/1600x900/?pizza" />
+  <meta property="og:type" content="website" />
+
+  <!-- JSON-LD structured data (update placeholders in script.js too) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "BABA'S PIZZA",
+    "image": "https://source.unsplash.com/1600x900/?pizza",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "REPLACE_WITH_ADDRESS_LINE",
+      "addressLocality": "Lahore",
+      "addressRegion": "Punjab",
+      "postalCode": "REPLACE_IF_APPLICABLE",
+      "addressCountry": "PK"
+    },
+    "telephone": "REPLACE_WITH_DISPLAY_PHONE",
+    "openingHours": ["Mo-Su 11:00-23:00"],
+    "servesCuisine": ["Pizza", "Burgers", "Shawarma"]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" role="navigation" aria-label="Main navigation">
+      <div class="brand">
+        <svg class="logo" width="44" height="44" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="10" fill="#b22222"></rect>
+          <text x="24" y="30" font-size="20" text-anchor="middle" fill="#fff" font-family="Poppins, sans-serif" font-weight="700">B</text>
+        </svg>
+        <a href="#home" class="brand-name">BABA'S PIZZA</a>
+      </div>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks" id="navToggle" aria-label="Toggle navigation">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-ctas">
+        <a class="btn btn-primary" href="#menu">Order Now</a>
+        <a class="btn btn-ghost whatsapp-btn" id="whatsappTop" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero" aria-label="Hero">
+      <div class="hero-bg" style="background-image:url('https://source.unsplash.com/1600x900/?pizza');"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <h1 class="hero-title">BABA'S PIZZA</h1>
+        <p class="hero-sub">Authentic flavors. Fresh ingredients. Fast delivery.</p>
+        <div class="hero-ctas">
+          <a href="#menu" class="btn btn-primary">Explore Menu</a>
+          <a id="heroWhatsApp" href="#" class="btn btn-ghost whatsapp-btn" target="_blank" rel="noopener">Order on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="section container" aria-labelledby="menuHeading">
+      <div class="section-header">
+        <h2 id="menuHeading">Our Menu</h2>
+        <p class="muted">Tap a category to filter. Tap an item to add to cart. All menu items and prices are editable in script.js</p>
+      </div>
+
+      <div class="menu-layout">
+        <div>
+          <div class="categories" id="categories" role="tablist" aria-label="Menu categories"></div>
+
+          <div id="menuItems" class="menu-grid" aria-live="polite"></div>
+        </div>
+
+        <aside class="cart-container">
+          <div class="cart-panel" id="cartPanel" aria-live="polite" aria-label="Your order summary">
+            <h3>Your Order</h3>
+            <div id="cartList" class="cart-list"></div>
+            <div class="cart-actions">
+              <div class="cart-total">Total: <span id="cartTotal">PKR 0</span></div>
+              <div class="cart-buttons">
+                <button class="btn btn-secondary" id="clearCart">Clear</button>
+                <button class="btn btn-primary" id="checkoutBtn">Checkout (WhatsApp)</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section alt container" aria-labelledby="aboutHeading">
+      <h2 id="aboutHeading">About BABA'S PIZZA</h2>
+      <div class="about-grid">
+        <div>
+          <p>BABA'S PIZZA serves freshly-made thin and classic crust pizzas with house-made sauces and premium toppings. We also offer burgers, shawarma, fries and cold drinks — made to order.</p>
+          <ul class="features">
+            <li>Fresh ingredients</li>
+            <li>Fast delivery</li>
+            <li>Family recipes</li>
+          </ul>
+        </div>
+        <div class="about-image" style="background-image:url('https://source.unsplash.com/800x600/?restaurant,food');" role="img" aria-label="Delicious food"></div>
+      </div>
+    </section>
+
+    <!-- Contact & Location -->
+    <section id="contact" class="section container" aria-labelledby="contactHeading">
+      <h2 id="contactHeading">Contact & Location</h2>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Contact Us</h3>
+          <p><strong>Phone:</strong> <a id="displayPhoneLink" href="tel:REPLACE_WITH_PHONE">REPLACE_WITH_PHONE</a></p>
+          <p><strong>WhatsApp:</strong> <a id="waPhoneLink" href="#" target="_blank" rel="noopener">REPLACE_WITH_WA_NUMBER</a></p>
+          <p><strong>Email:</strong> <a id="emailLink" href="mailto:REPLACE_WITH_EMAIL">REPLACE_WITH_EMAIL</a></p>
+          <p><strong>Opening Hours:</strong></p>
+          <ul class="hours">
+            <li>Mon - Sun: 11:00 — 23:00</li>
+          </ul>
+          <div class="socials" aria-label="Social links">
+            <a href="#" aria-label="Facebook" class="social">Facebook</a>
+            <a href="#" aria-label="Instagram" class="social">Instagram</a>
+            <a href="#" aria-label="X" class="social">X</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Find Us</h3>
+          <p id="addressText">REPLACE_WITH_ADDRESS_LINE</p>
+          <div class="map-placeholder" aria-hidden="false">
+            <iframe title="BABA'S PIZZA location" width="100%" height="250" style="border:0" loading="lazy"
+              src="https://www.google.com/maps?q=REPLACE_WITH_ADDRESS_LINE&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <h3>BABA'S PIZZA</h3>
+        <p>Fresh, tasty and affordable. Order now.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Phone: <a id="footerPhone" href="tel:REPLACE_WITH_PHONE">REPLACE_WITH_PHONE</a></p>
+        <p>Email: <a id="footerEmail" href="mailto:REPLACE_WITH_EMAIL">REPLACE_WITH_EMAIL</a></p>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <div class="socials">
+          <a href="#" aria-label="Facebook" class="social">Facebook</a>
+          <a href="#" aria-label="Instagram" class="social">Instagram</a>
+          <a href="#" aria-label="X" class="social">X</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <small>© <span id="year"></span> BABA'S PIZZA — All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">✕</button>
+      <h3 id="orderModalTitle">Complete your order</h3>
+      <div id="orderSummary"></div>
+
+      <form id="orderForm">
+        <label>
+          Your name
+          <input type="text" id="customerName" placeholder="Ahmed" required>
+        </label>
+        <label>
+          Phone (for delivery)
+          <input type="tel" id="customerPhone" placeholder="+92300..." required>
+        </label>
+        <label>
+          Delivery address
+          <input type="text" id="customerAddress" placeholder="Street, neighbourhood" required>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="modalClear">Clear</button>
+          <button type="submit" class="btn btn-primary">Send via WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script (relative path so local file open works) -->
+  <script src="script.js" defer></script>
+</body>
+            </html>
